@@ -1,0 +1,3 @@
+## 2024-05-15 - [Floating Labels with Tailwind]
+**Learning:** Tailwind CSS floating labels often copy-paste placeholder `for` attributes like `floating_email`. These break screen reader associations and label click-to-focus behavior when the actual input `id` values are different (e.g., `id="email"` or `id="username"`).
+**Action:** Always ensure that `for` attributes on labels strictly match the corresponding `id` of the input element, especially when adapting UI snippets.
