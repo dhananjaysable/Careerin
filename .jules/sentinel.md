@@ -1,0 +1,4 @@
+## 2024-05-18 - [Fix SQL Injection in apply.php]
+**Vulnerability:** A critical SQL Injection vulnerability in `apply.php` was discovered, where `$_GET['id']` and `$_SESSION['id_user']` were directly interpolated into SQL queries such as `SELECT` and `INSERT`. Additionally, `mysqli_error()` details were being exposed on failure, which may lead to information leakage.
+**Learning:** This repo has a history of SQL injection vulnerabilities due to the use of string interpolation for creating SQL queries and exposing raw error outputs. Direct insertion of unsanitized input is an extreme security risk in PHP applications that interact directly with databases via `mysqli`.
+**Prevention:** All new or modified database queries must use `mysqli` prepared statements and parameterized queries (`bind_param`) rather than direct string interpolation. Do not leak details in error logs such as the raw SQL statement or exact SQL errors.
