@@ -1,0 +1,3 @@
+## 2024-11-20 - Incorrect Form Label Associations in Tailwind/Floating Label Patterns
+**Learning:** When using copy-pasted Tailwind floating label UI patterns across multiple authentication forms, the `for` attributes on `<label>` elements often incorrectly retain generic values (e.g., `floating_email` and `floating_password`) while the input `id` attributes are customized for the specific form (e.g., `email`, `username`, `password`). This breaks click-to-focus and screen reader accessibility because the labels are orphaned.
+**Action:** Always verify that `<label for="...">` explicitly matches the corresponding `<input id="...">` when implementing or duplicating floating label inputs. This ensures keyboard and screen reader accessibility are maintained.
