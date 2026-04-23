@@ -1,0 +1,4 @@
+## 2024-04-23 - [Critical SQL Injection in GET Parameters]
+**Vulnerability:** Widespread use of direct string interpolation for `$_GET` and `$_POST` parameters in SQL queries across the application (e.g. `search.php`, `apply.php`, admin endpoints).
+**Learning:** The legacy PHP codebase relies heavily on direct SQL string construction without using `mysqli_real_escape_string` (in `$_GET` endpoints) or prepared statements. This allows arbitrary SQL execution via URL parameters.
+**Prevention:** Always use `mysqli` prepared statements with parameterized queries (`prepare()`, `bind_param()`, `execute()`) for all database operations involving user input, or at minimum ensure all input is thoroughly sanitized and escaped.
