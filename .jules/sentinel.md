@@ -1,0 +1,4 @@
+## 2024-04-24 - [Fix SQL Injection and Plaintext Passwords in Admin Login]
+**Vulnerability:** Admin authentication endpoints were vulnerable to SQL Injection (`admin/checklogin.php`) due to simple string interpolation for queries, and stored plaintext passwords in the database (exposing all admin passwords if DB is compromised).
+**Learning:** Legacy systems might have plain text passwords. It's important to migrate passwords upon user login safely using a fallback, avoiding locking users out during the process.
+**Prevention:** Always use parameterized statements for SQL queries (e.g., `$stmt->prepare()`). Never store passwords in plain text. Use `password_hash()` and `password_verify()` instead of simpler hashes (like md5) or plain text. Use password upgrade logic on successful plain text matching to upgrade security without impacting users.

@@ -9,32 +9,47 @@ require_once("../db.php");
 //If user Actually clicked login button 
 if(isset($_POST)) {
 
-	//Escape Special Characters in String
-	$username = mysqli_real_escape_string($conn, $_POST['username']);
-	$password = mysqli_real_escape_string($conn, $_POST['password']);
+	$username = $_POST['username'];
+	$password = $_POST['password'];
 
-	//Encrypt Password
-	// $password = base64_encode(strrev(md5($password)));
+	//sql query to check user login using prepared statement
+	$stmt = $conn->prepare("SELECT * FROM admin WHERE username=?");
+	$stmt->bind_param("s", $username);
+	$stmt->execute();
+	$result = $stmt->get_result();
 
-	//sql query to check user login
-	$sql = "SELECT * FROM admin WHERE username='$username' AND password='$password'";
-	$result = $conn->query($sql);
-
-	//if user table has this this login details
+	//if admin table has this this login details
 	if($result->num_rows > 0) {
 		//output data
 		while($row = $result->fetch_assoc()) {
+			$hash = $row['password'];
 			
-			//Set some session variables for easy reference
-			$_SESSION['id_admin'] = $row['id_admin'];
-			header("Location: dashboard.php");
-			exit();
+			$password_match = false;
+			if (password_verify($password, $hash)) {
+				$password_match = true;
+			} else if ($password === $hash) {
+				// Fallback for plain text password
+				$password_match = true;
+				// Upgrade password to hash
+				$new_hash = password_hash($password, PASSWORD_DEFAULT);
+				$update_stmt = $conn->prepare("UPDATE admin SET password=? WHERE id_admin=?");
+				$update_stmt->bind_param("si", $new_hash, $row['id_admin']);
+				$update_stmt->execute();
+				$update_stmt->close();
+			}
+
+			if ($password_match) {
+				//Set some session variables for easy reference
+				$_SESSION['id_admin'] = $row['id_admin'];
+				header("Location: dashboard.php");
+				exit();
+			}
 		}
- 	} else {
- 		$_SESSION['loginError'] = true;
- 		header("Location: index.php");
-		exit();
  	}
+
+	$_SESSION['loginError'] = true;
+	header("Location: index.php");
+	exit();
 
  	$conn->close();
 
