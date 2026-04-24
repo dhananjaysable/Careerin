@@ -1,0 +1,3 @@
+## 2026-04-24 - Floating Label Accessibility Fix
+**Learning:** The application uses Tailwind floating labels on authentication forms (`login-candidates.php`, `login-company.php`, `admin/index.php`), but the `for` attributes on the `<label>` elements were incorrectly set to `floating_email` and `floating_password` instead of matching the actual input `id`s (`email`, `username`, `password`). This prevented screen readers from associating the labels with the inputs and broke the expected click-to-focus behavior.
+**Action:** When implementing or modifying floating labels, always ensure the `<label for="...">` attribute precisely matches the `<input id="...">` attribute. Verification must include testing the click-to-focus behavior and ensuring screen reader compatibility.
