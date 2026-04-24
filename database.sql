@@ -39,7 +39,7 @@ CREATE TABLE `admin` (
 --
 
 INSERT INTO `admin` (`id_admin`, `username`, `password`) VALUES
-(1, 'admin', '12345');
+(1, 'admin', '$2y$10$AwPqkdtsGEA1sdzbzGHZouJRLH1eFpA4cjzk3XqZm9wnzR2897qmG');
 
 -- --------------------------------------------------------
 

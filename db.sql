@@ -31,8 +31,8 @@ CREATE TABLE `admin` (
 --
 
 INSERT INTO `admin` (`id_admin`, `username`, `password`) VALUES
-(1, 'admin', '12345'),
-(2, 'admin@gmail.com', 'roottoor');
+(1, 'admin', '$2y$10$AwPqkdtsGEA1sdzbzGHZouJRLH1eFpA4cjzk3XqZm9wnzR2897qmG'),
+(2, 'admin@gmail.com', '$2y$10$hQG9mcQiipkg7vpzHx3O8O98lGoM19GKH16RbhPdF6GtqvFU9eG42');
 
 -- --------------------------------------------------------
 
