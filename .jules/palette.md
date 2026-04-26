@@ -1,0 +1,3 @@
+## 2024-05-24 - Broken Form Label Associations
+**Learning:** Many form labels in the application had broken associations, using placeholder or incorrect `for` attribute values like `floating_email` and `floating_password` while the inputs had explicit IDs like `email`, `password`, or `username`. This prevents users clicking labels from focusing the associated inputs, and breaks screen reader association.
+**Action:** When working on forms, ensure the `for` attribute on `<label>` elements perfectly matches the `id` of its corresponding input element. Do not blindly copy-paste form elements without checking these connections.
