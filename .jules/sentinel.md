@@ -1,0 +1,4 @@
+## 2024-04-27 - Fix SQL Injection in Login Queries
+**Vulnerability:** SQL injection vulnerability found in `checklogin.php`, `checkcompanylogin.php`, and `admin/checklogin.php`. User input (email/username and password) was passed directly into string-interpolated database queries without using prepared statements, which allowed potential authentication bypass.
+**Learning:** Even though `mysqli_real_escape_string` was used, proper parameterized queries using prepared statements are the safest way to prevent SQL injection and is the standard practice in PHP. This pattern of string interpolation in SQL queries exists in many files across the application.
+**Prevention:** All database queries handling user input must use `mysqli` prepared statements with `bind_param` rather than interpolating values directly into the SQL string.
