@@ -1,0 +1,3 @@
+## 2024-05-19 - [Fix Missing and Broken Form Labels]
+**Learning:** The codebase has a pattern of broken form label associations (e.g., using placeholder values like `floating_email` instead of actual input IDs, or missing them entirely, resulting from copy-pasting Tailwind component blocks). While fixed in the main login, admin, and profile/company edit files, always verify that the `for` attribute on `<label>` elements perfectly matches the `id` of the corresponding input when working with forms.
+**Action:** Always check `for` and `id` pairings on `<label>` and `<input>`/`<textarea>` elements during UX reviews to ensure screen reader accessibility.

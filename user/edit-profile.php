@@ -332,21 +332,23 @@ require_once ("../db.php");
                                             value="<?php echo $row['stream']; ?>">
                                     </div>
                                     <div class="form-group">
-                                        <label>Skills</label>
+                                        <label for="skills">Skills</label>
                                         <textarea
+                                            id="skills"
                                             class="form-control input-lg input-lg block mb-2 font-medium rounded-xl text-gray-900"
                                             rows="4" name="skills"
                                             onkeypress="return validateName(event);"><?php echo $row['skills']; ?></textarea>
                                     </div>
                                     <div class="form-group">
-                                        <label>About Me</label>
+                                        <label for="aboutme">About Me</label>
                                         <textarea
+                                            id="aboutme"
                                             class="form-control input-lg block mb-2 font-medium rounded-xl text-gray-900"
                                             rows="4" name="aboutme"><?php echo $row['aboutme']; ?></textarea>
                                     </div>
                                     <div class="form-group">
-                                        <label>Upload/Change Resume</label>
-                                        <input type="file" name="resume" class="btn btn-default">
+                                        <label for="resume">Upload/Change Resume</label>
+                                        <input type="file" id="resume" name="resume" class="btn btn-default">
                                     </div>
                                 </div>
                             </div>
