@@ -295,14 +295,16 @@ require_once ("../db.php");
                                         ?>
                                 <div class="col-md-6 latest-job ">
                                     <div class="form-group">
-                                        <label>Company Name</label>
+                                        <label for="companyname">Company Name</label>
                                         <input type="text"
+                                            id="companyname"
                                             class="form-control input-lg bg-gray-50 border-[0.2px] border-[#B7D3DF] text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:border-gray-600 dark:placeholder-gray-400 dark:focus:ring-blue-500 dark:focus:border-blue-500"
                                             name="companyname" value="<?php echo $row['companyname']; ?>" required>
                                     </div>
                                     <div class="form-group">
-                                        <label>Website</label>
+                                        <label for="website">Website</label>
                                         <input type="text"
+                                            id="website"
                                             class="form-control input-lg bg-gray-50 border-[0.2px] border-[#B7D3DF] text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:border-gray-600 dark:placeholder-gray-400 dark:focus:ring-blue-500 dark:focus:border-blue-500"
                                             name="website" value="<?php echo $row['website']; ?>" required>
                                     </div>
@@ -314,8 +316,9 @@ require_once ("../db.php");
                                             readonly>
                                     </div>
                                     <div class="form-group">
-                                        <label>About Me</label>
+                                        <label for="aboutme">About Me</label>
                                         <textarea
+                                            id="aboutme"
                                             class="form-control input-lg block p-2.5 w-full text-2xl text-gray-900 bg-gray-50 rounded-lg border-[0.2px] border-[#B7D3DF] focus:ring-blue-500 focus:border-blue-500 dark:border-gray-600 dark:placeholder-gray-400  dark:focus:ring-blue-500 dark:focus:border-blue-500"
                                             rows="4" name="aboutme"><?php echo $row['aboutme']; ?></textarea>
                                     </div>
@@ -350,8 +353,8 @@ require_once ("../db.php");
                                             placeholder="state" value="<?php echo $row['state']; ?>">
                                     </div>
                                     <div class="form-group">
-                                        <label>Change Company Logo</label>
-                                        <input type="file" name="image" class="btn btn-default">
+                                        <label for="image">Change Company Logo</label>
+                                        <input type="file" id="image" name="image" class="btn btn-default">
                                         <?php if ($row['logo'] != "") { ?>
                                         <img src="../uploads/logo/<?php echo $row['logo']; ?>" class="img-responsive"
                                             style="max-height: 200px; max-width: 200px;">
