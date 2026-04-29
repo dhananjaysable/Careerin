@@ -1,0 +1,1 @@
+## 2026-04-29 - [Missing ARIA Labels on Icon Buttons]\n**Learning:** The application uses icon-only buttons (like the search button in jobs.php) without accessible labels, making them difficult for screen reader users to understand.\n**Action:** Add `aria-label` attributes to icon-only buttons to improve accessibility.
