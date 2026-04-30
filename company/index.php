@@ -299,14 +299,12 @@ require_once ("../db.php");
                                     <div class="info-box-content">
                                         <span class="info-box-text">Job Posted</span>
                                         <?php
-                                        $sql = "SELECT * FROM job_post WHERE id_company='$_SESSION[id_company]'";
-                                        $result = $conn->query($sql);
-
-                                        if ($result->num_rows > 0) {
-                                            $total = $result->num_rows;
-                                        } else {
-                                            $total = 0;
-                                        }
+                                        $stmt = $conn->prepare("SELECT COUNT(*) AS total FROM job_post WHERE id_company=?");
+                                        $stmt->bind_param("i", $_SESSION['id_company']);
+                                        $stmt->execute();
+                                        $result = $stmt->get_result();
+                                        $row = $result->fetch_assoc();
+                                        $total = $row['total'];
 
                                         ?>
                                         <span class="info-box-number">
@@ -321,14 +319,12 @@ require_once ("../db.php");
                                     <div class="info-box-content">
                                         <span class="info-box-text">Application For Jobs</span>
                                         <?php
-                                        $sql = "SELECT * FROM apply_job_post WHERE id_company='$_SESSION[id_company]'";
-                                        $result = $conn->query($sql);
-
-                                        if ($result->num_rows > 0) {
-                                            $total = $result->num_rows;
-                                        } else {
-                                            $total = 0;
-                                        }
+                                        $stmt = $conn->prepare("SELECT COUNT(*) AS total FROM apply_job_post WHERE id_company=?");
+                                        $stmt->bind_param("i", $_SESSION['id_company']);
+                                        $stmt->execute();
+                                        $result = $stmt->get_result();
+                                        $row = $result->fetch_assoc();
+                                        $total = $row['total'];
                                         ?>
                                         <span class="info-box-number">
                                             <?php echo $total; ?>
