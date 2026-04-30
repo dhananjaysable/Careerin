@@ -9,12 +9,18 @@ if(empty($_SESSION['id_admin'])) {
 
 require_once("../db.php");
 
-if(isset($_GET)) {
+// SECURITY FIX: explicitly check for 'id' to prevent logical bypasses and undefined index notices
+if(isset($_GET['id'])) {
 
-	$sql = "DELETE FROM job_post WHERE id_jobpost='$_GET[id]'";
-	if($conn->query($sql)) {
-		$sql1 = "DELETE FROM apply_job_post WHERE id_jobpost='$_GET[id]'";
-		if($conn->query($sql1)) {
+	// SECURITY FIX: Use prepared statement to prevent SQL injection
+	$stmt = $conn->prepare("DELETE FROM job_post WHERE id_jobpost=?");
+	$stmt->bind_param("i", $_GET['id']);
+
+	if($stmt->execute()) {
+		// SECURITY FIX: Use prepared statement to prevent SQL injection
+		$stmt1 = $conn->prepare("DELETE FROM apply_job_post WHERE id_jobpost=?");
+		$stmt1->bind_param("i", $_GET['id']);
+		if($stmt1->execute()) {
 		}
 		header("Location: active-jobs.php");
 		exit();
