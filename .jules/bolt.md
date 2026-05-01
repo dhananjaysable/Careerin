@@ -1,0 +1,3 @@
+## 2024-05-24 - [Row Counting Anti-Pattern in PHP/MySQL]
+**Learning:** Found multiple instances where entire tables are queried using `SELECT *` just to count the rows via `$result->num_rows`. This transfers massive amounts of unnecessary data and scales linearly (O(N) memory/network) when it could be O(1) via `SELECT COUNT(*) AS total`. Memory states this pattern was previously fixed in `index.php`, `admin/dashboard.php`, and `company/index.php`, but I found it was still present in `admin/dashboard.php` and `index.php` during my search.
+**Action:** Replace `SELECT * FROM table` with `SELECT COUNT(*) AS total FROM table` whenever only a row count is needed.
