@@ -1,0 +1,4 @@
+## 2024-03-24 - SQL Injection in Database Query
+**Vulnerability:** Found critical SQL injection vulnerability in `apply.php` where `$_GET['id']` is directly interpolated into SQL query string without validation or escaping.
+**Learning:** Legacy PHP code often relies on string concatenation for SQL queries rather than prepared statements, opening up critical SQL injection vectors even when session state is required.
+**Prevention:** Always use `mysqli` prepared statements with parameterized queries (`prepare`, `bind_param`, `execute`) rather than direct string interpolation, and always check that specific keys exist (e.g. `isset($_GET['id'])`) before accessing them.
