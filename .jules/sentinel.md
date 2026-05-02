@@ -1,0 +1,4 @@
+## 2023-10-25 - SQL Injection and Error Leaks in apply.php
+**Vulnerability:** Critical SQL Injection on `apply.php` via unsanitized `$_GET['id']` in `SELECT` and `INSERT` queries. Additionally, `isset($_GET)` was used incorrectly without checking a specific key, leading to a logical bypass, and database errors were leaking to the user.
+**Learning:** The codebase has a widespread pattern of interpolating GET/POST parameters directly into SQL strings. It also improperly uses `isset($_GET)` which evaluates to true even if the query string is empty. Lastly, errors were printed out with `$conn->error`, which could leak database structure details.
+**Prevention:** Use `isset($_GET['id'])` to properly validate input existence. Always use `mysqli` prepared statements with `bind_param` instead of string interpolation for SQL queries. Replace detailed database error messages with generic, secure user-facing error messages to avoid information disclosure.
