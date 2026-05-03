@@ -1,0 +1,4 @@
+## 2024-05-24 - SQL Injection and Info Disclosure in Apply Endpoint
+**Vulnerability:** CRITICAL SQL injection vulnerability and Information Disclosure found in `apply.php`. User input `$_GET['id']` was directly interpolated into multiple SQL queries (`SELECT FROM job_post`, `SELECT FROM apply_job_post`, `INSERT INTO apply_job_post`), and database errors via `$conn->error` were echoed directly to the frontend.
+**Learning:** The application uses string concatenation for SQL queries which exposes it to injection attacks, and explicitly prints database errors rather than failing securely.
+**Prevention:** Always use `mysqli` prepared statements with parameterized queries for any database interactions involving user input. Never echo `$conn->error` in production code; instead, log the error internally and show generic error messages (or redirect) to the user.
