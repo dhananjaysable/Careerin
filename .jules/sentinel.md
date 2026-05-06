@@ -1,0 +1,4 @@
+## 2026-05-06 - [Critical SQL Injection & Info Leakage in apply.php]
+**Vulnerability:** Direct string interpolation of `$_GET['id']` and `$_SESSION['id_user']` into database queries in `apply.php`. Leaking raw `$conn->error` output to the user upon INSERT failures. Checking `isset($_GET)` instead of specific keys.
+**Learning:** Legacy PHP files in this repo often rely on naive variable interpolation instead of parameterized queries and leak structural database details via error echoes, compounding exploitation risks.
+**Prevention:** Always convert variable-interpolated `mysqli` queries to use `$stmt = $conn->prepare()`, use `$stmt->bind_param()`, and ensure explicit key checks (e.g., `isset($_GET['id'])`) are used instead of generic superglobal presence. Obfuscate internal DB errors with generic fallback messages.
