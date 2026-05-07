@@ -326,14 +326,11 @@ require_once ("db.php");
                             Latest Jobs</h1>
                         <?php
 
-                        $sql = "SELECT * FROM job_post Order By Rand() Limit 7";
+                        // Optimized with INNER JOIN to fix N+1 query problem
+                        $sql = "SELECT job_post.*, company.companyname, company.city FROM job_post INNER JOIN company ON job_post.id_company = company.id_company ORDER BY RAND() LIMIT 7";
                         $result = $conn->query($sql);
-                        if ($result->num_rows > 0) {
+                        if ($result && $result->num_rows > 0) {
                             while ($row = $result->fetch_assoc()) {
-                                $sql1 = "SELECT * FROM company WHERE id_company='$row[id_company]'";
-                                $result1 = $conn->query($sql1);
-                                if ($result1->num_rows > 0) {
-                                    while ($row1 = $result1->fetch_assoc()) {
                                         ?>
                         <div
                             class="attachment-block mt-6 bg-[#D2E9E9] text-black border-[1px] border-[#B7D3DF] clearfix shadow  rounded-2xl p-5">
@@ -351,8 +348,8 @@ require_once ("db.php");
                                 </h3>
                                 <div class="attachment-text ">
                                     <div class="mt-3"><strong class="text-gray-500 text-xl satoshi">
-                                            <?php echo $row1['companyname']; ?> |
-                                            <?php echo $row1['city']; ?>
+                                            <?php echo $row['companyname']; ?> |
+                                            <?php echo $row['city']; ?>
                                             | Experience
                                             <?php echo $row['experience']; ?> Years
                                         </strong></div>
@@ -360,8 +357,6 @@ require_once ("db.php");
                             </div>
                         </div>
                         <?php
-                                    }
-                                }
                             }
                         }
                         ?>
@@ -480,13 +475,13 @@ require_once ("db.php");
                             class="small-box bg-[#C4DFDF] border-[2px] border-[#B7D3DF]  flex align-center justify-between rounded-xl hover:shadow">
                             <div class="inner text-gray-700">
                                 <?php
-                                $sql = "SELECT * FROM job_post";
-                                $result = $conn->query($sql);
-                                if ($result->num_rows > 0) {
-                                    $totalno = $result->num_rows;
-                                } else {
-                                    $totalno = 0;
-                                }
+                                $sql = "SELECT COUNT(*) AS total FROM job_post";
+                                        $result = $conn->query($sql);
+                                        if ($result && $row = $result->fetch_assoc()) {
+                                            $totalno = $row['total'];
+                                        } else {
+                                            $totalno = 0;
+                                        }
                                 ?>
                                 <h3>
                                     <?php echo $totalno; ?>
@@ -506,13 +501,13 @@ require_once ("db.php");
                             class="small-box bg-[#C4DFDF] border-[2px] border-[#B7D3DF] flex align-center justify-between rounded-xl hover:shadow">
                             <div class="inner text-gray-700">
                                 <?php
-                                $sql = "SELECT * FROM company WHERE active='1'";
-                                $result = $conn->query($sql);
-                                if ($result->num_rows > 0) {
-                                    $totalno = $result->num_rows;
-                                } else {
-                                    $totalno = 0;
-                                }
+                                $sql = "SELECT COUNT(*) AS total FROM company WHERE active='1'";
+                                        $result = $conn->query($sql);
+                                        if ($result && $row = $result->fetch_assoc()) {
+                                            $totalno = $row['total'];
+                                        } else {
+                                            $totalno = 0;
+                                        }
                                 ?>
                                 <h3>
                                     <?php echo $totalno; ?>
@@ -532,13 +527,13 @@ require_once ("db.php");
                             class="small-box bg-[#C4DFDF] border-[2px] border-[#B7D3DF] flex align-center justify-between rounded-xl hover:shadow">
                             <div class="inner text-gray-700">
                                 <?php
-                                $sql = "SELECT * FROM users WHERE resume!=''";
-                                $result = $conn->query($sql);
-                                if ($result->num_rows > 0) {
-                                    $totalno = $result->num_rows;
-                                } else {
-                                    $totalno = 0;
-                                }
+                                $sql = "SELECT COUNT(*) AS total FROM users WHERE resume!=''";
+                                        $result = $conn->query($sql);
+                                        if ($result && $row = $result->fetch_assoc()) {
+                                            $totalno = $row['total'];
+                                        } else {
+                                            $totalno = 0;
+                                        }
                                 ?>
                                 <h3>
                                     <?php echo $totalno; ?>
@@ -558,13 +553,13 @@ require_once ("db.php");
                             class="small-box bg-[#C4DFDF] border-[2px] border-[#B7D3DF] flex align-center justify-between rounded-xl hover:shadow">
                             <div class="inner text-gray-700">
                                 <?php
-                                $sql = "SELECT * FROM users WHERE active='1'";
-                                $result = $conn->query($sql);
-                                if ($result->num_rows > 0) {
-                                    $totalno = $result->num_rows;
-                                } else {
-                                    $totalno = 0;
-                                }
+                                $sql = "SELECT COUNT(*) AS total FROM users WHERE active='1'";
+                                        $result = $conn->query($sql);
+                                        if ($result && $row = $result->fetch_assoc()) {
+                                            $totalno = $row['total'];
+                                        } else {
+                                            $totalno = 0;
+                                        }
                                 ?>
                                 <h3>
                                     <?php echo $totalno; ?>
