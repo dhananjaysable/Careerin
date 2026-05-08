@@ -1,0 +1,4 @@
+## 2026-05-08 - [SQL Injection & Error Leakage in Apply Feature]
+**Vulnerability:** Critical SQL Injection via $_GET['id'] and internal database error leakage in apply.php.
+**Learning:** The application assumed $_GET variables were safe and used them directly in SELECT and INSERT queries. Furthermore, it used raw error dumping (echo $conn->error;) for failed queries which exposes the database schema to potential attackers. There's also a pattern of incorrectly checking if a superglobal exists using isset($_GET) rather than checking for specific keys (isset($_GET['id'])).
+**Prevention:** Always use mysqli prepared statements with bind_param for any user input. Replace raw SQL error dumps with generic user-friendly messages. Always validate the exact key in superglobals (e.g., isset($_GET['id'])).
