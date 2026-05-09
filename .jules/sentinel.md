@@ -1,0 +1,4 @@
+## 2024-05-24 - [SQL Injection and Error Leakage]
+**Vulnerability:** Widespread use of unsanitized `$_GET` variables directly inside SQL queries without prepared statements, combined with the application leaking `$conn->error` in error paths.
+**Learning:** This codebase relies heavily on direct string interpolation for database interactions, failing to escape user input correctly (or at all). Moreover, the exposure of `$conn->error` acts as a dangerous information leak giving attackers deep insights into the database schema upon causing intentional SQL errors.
+**Prevention:** Always use `mysqli` prepared statements with parameterized inputs instead of string interpolation for SQL queries, validate input existence (e.g. `isset($_GET['id'])`), and return generic user-friendly messages rather than exposing `$conn->error` directly.
