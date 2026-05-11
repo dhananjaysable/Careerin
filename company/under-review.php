@@ -13,8 +13,12 @@ if(empty($_SESSION['id_company'])) {
 //Including Database Connection From db.php file to avoid rewriting in all files  
 require_once("../db.php");
 
-$sql = "SELECT * FROM apply_job_post WHERE id_company='$_SESSION[id_company]' AND id_user='$_GET[id]' AND id_jobpost='$_GET[id_jobpost]'";
-$result = $conn->query($sql);
+// Security enhancement: use prepared statements to prevent SQL injection
+$stmt = $conn->prepare("SELECT * FROM apply_job_post WHERE id_company=? AND id_user=? AND id_jobpost=?");
+$stmt->bind_param("iii", $_SESSION['id_company'], $_GET['id'], $_GET['id_jobpost']);
+$stmt->execute();
+$result = $stmt->get_result();
+
 if($result->num_rows == 0) 
 {
   header("Location: index.php");
@@ -22,8 +26,9 @@ if($result->num_rows == 0)
 }
 
 
-$sql = "UPDATE apply_job_post SET status='2' WHERE id_company='$_SESSION[id_company]' AND id_user='$_GET[id]' AND id_jobpost='$_GET[id_jobpost]'";
-if($conn->query($sql) === TRUE) {
+$stmt = $conn->prepare("UPDATE apply_job_post SET status='2' WHERE id_company=? AND id_user=? AND id_jobpost=?");
+$stmt->bind_param("iii", $_SESSION['id_company'], $_GET['id'], $_GET['id_jobpost']);
+if($stmt->execute() === TRUE) {
 	header("Location: job-applications.php");
 	exit();
 }
