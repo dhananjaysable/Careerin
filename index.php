@@ -480,10 +480,11 @@ require_once ("db.php");
                             class="small-box bg-[#C4DFDF] border-[2px] border-[#B7D3DF]  flex align-center justify-between rounded-xl hover:shadow">
                             <div class="inner text-gray-700">
                                 <?php
-                                $sql = "SELECT * FROM job_post";
+                                // Optimized: Replaced SELECT * with SELECT COUNT(*) to reduce O(N) memory usage and data transfer to O(1)
+                                $sql = "SELECT COUNT(*) AS total FROM job_post";
                                 $result = $conn->query($sql);
-                                if ($result->num_rows > 0) {
-                                    $totalno = $result->num_rows;
+                                if ($result && $row = $result->fetch_assoc()) {
+                                    $totalno = $row['total'];
                                 } else {
                                     $totalno = 0;
                                 }
@@ -506,10 +507,11 @@ require_once ("db.php");
                             class="small-box bg-[#C4DFDF] border-[2px] border-[#B7D3DF] flex align-center justify-between rounded-xl hover:shadow">
                             <div class="inner text-gray-700">
                                 <?php
-                                $sql = "SELECT * FROM company WHERE active='1'";
+                                // Optimized: Replaced SELECT * with SELECT COUNT(*) to reduce memory usage and avoid transferring unnecessary columns
+                                $sql = "SELECT COUNT(*) AS total FROM company WHERE active='1'";
                                 $result = $conn->query($sql);
-                                if ($result->num_rows > 0) {
-                                    $totalno = $result->num_rows;
+                                if ($result && $row = $result->fetch_assoc()) {
+                                    $totalno = $row['total'];
                                 } else {
                                     $totalno = 0;
                                 }
@@ -532,10 +534,11 @@ require_once ("db.php");
                             class="small-box bg-[#C4DFDF] border-[2px] border-[#B7D3DF] flex align-center justify-between rounded-xl hover:shadow">
                             <div class="inner text-gray-700">
                                 <?php
-                                $sql = "SELECT * FROM users WHERE resume!=''";
+                                // Optimized: Changed SELECT * to SELECT COUNT(*) to improve database performance for row counting
+                                $sql = "SELECT COUNT(*) AS total FROM users WHERE resume!=''";
                                 $result = $conn->query($sql);
-                                if ($result->num_rows > 0) {
-                                    $totalno = $result->num_rows;
+                                if ($result && $row = $result->fetch_assoc()) {
+                                    $totalno = $row['total'];
                                 } else {
                                     $totalno = 0;
                                 }
@@ -558,10 +561,11 @@ require_once ("db.php");
                             class="small-box bg-[#C4DFDF] border-[2px] border-[#B7D3DF] flex align-center justify-between rounded-xl hover:shadow">
                             <div class="inner text-gray-700">
                                 <?php
-                                $sql = "SELECT * FROM users WHERE active='1'";
+                                // Optimized: Reduced payload size and PHP memory overhead by querying for COUNT(*) instead of all data
+                                $sql = "SELECT COUNT(*) AS total FROM users WHERE active='1'";
                                 $result = $conn->query($sql);
-                                if ($result->num_rows > 0) {
-                                    $totalno = $result->num_rows;
+                                if ($result && $row = $result->fetch_assoc()) {
+                                    $totalno = $row['total'];
                                 } else {
                                     $totalno = 0;
                                 }
