@@ -1,0 +1,3 @@
+## 2024-05-16 - Broken Form Label Associations (Placeholder Values)
+**Learning:** Found multiple instances where floating label implementations used placeholder 'for' attribute values (`for="floating_email"`, `for="floating_password"`) copied directly from Tailwind component documentation, instead of correctly referencing the corresponding input elements' IDs (`id="email"`, `id="username"`, `id="password"`). This breaks screen reader functionality and clicking on the label to focus the input.
+**Action:** When implementing or fixing floating label components, always ensure that the `<label for="...">` attribute exactly matches the `<input id="...">` of the form field it controls.
