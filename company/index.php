@@ -299,14 +299,14 @@ require_once ("../db.php");
                                     <div class="info-box-content">
                                         <span class="info-box-text">Job Posted</span>
                                         <?php
-                                        $sql = "SELECT * FROM job_post WHERE id_company='$_SESSION[id_company]'";
-                                        $result = $conn->query($sql);
-
-                                        if ($result->num_rows > 0) {
-                                            $total = $result->num_rows;
-                                        } else {
-                                            $total = 0;
-                                        }
+                                        // Bolt: Optimized from SELECT * to SELECT COUNT(*) for O(1) memory and data transfer
+$sql = "SELECT COUNT(*) AS total FROM job_post WHERE id_company='$_SESSION[id_company]'";
+$result = $conn->query($sql);
+if ($result && $row = $result->fetch_assoc()) {
+    $total = $row['total'];
+} else {
+    $total = 0;
+}
 
                                         ?>
                                         <span class="info-box-number">
@@ -321,14 +321,14 @@ require_once ("../db.php");
                                     <div class="info-box-content">
                                         <span class="info-box-text">Application For Jobs</span>
                                         <?php
-                                        $sql = "SELECT * FROM apply_job_post WHERE id_company='$_SESSION[id_company]'";
-                                        $result = $conn->query($sql);
-
-                                        if ($result->num_rows > 0) {
-                                            $total = $result->num_rows;
-                                        } else {
-                                            $total = 0;
-                                        }
+                                        // Bolt: Optimized from SELECT * to SELECT COUNT(*) for O(1) memory and data transfer
+$sql = "SELECT COUNT(*) AS total FROM apply_job_post WHERE id_company='$_SESSION[id_company]'";
+$result = $conn->query($sql);
+if ($result && $row = $result->fetch_assoc()) {
+    $total = $row['total'];
+} else {
+    $total = 0;
+}
                                         ?>
                                         <span class="info-box-number">
                                             <?php echo $total; ?>
