@@ -1,0 +1,4 @@
+## 2024-05-17 - Unsanitized $_GET input causing SQL Injection in view-job-post.php
+**Vulnerability:** The `view-job-post.php` script directly concatenates `$_GET['id']` into the SQL query without any sanitization or parameterization, allowing a user to manipulate the SQL statement via the URL parameter.
+**Learning:** Raw input must never be directly placed in SQL statements. Even if the variable is expected to be an integer (like an ID), it must be sanitized or properly parameterized before execution. Widespread use of `$_GET` directly in queries exists in this codebase.
+**Prevention:** Always use prepared statements (`$stmt = $conn->prepare()`) to bind parameters, or strictly cast and sanitize input (`intval($_GET['id'])` or `mysqli_real_escape_string`) when prepared statements are not feasible.
