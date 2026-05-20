@@ -1,0 +1,3 @@
+## 2026-05-20 - Row Count Optimization Memory Overhead
+**Learning:** The application extensively used `SELECT *` combined with `$result->num_rows` purely to calculate the total number of records (e.g., job posts, candidates) on dashboard pages. This anti-pattern meant loading entire database tables into PHP memory (O(N) data transfer and memory) just to throw everything away except the row count integer.
+**Action:** Always replace `SELECT *` + `num_rows` with `SELECT COUNT(*) AS total` when only the count is needed. This reduces the memory consumption and database data transfer to O(1), significantly improving scalability. Additionally, safely evaluate the result with `if ($result && $row = $result->fetch_assoc())` to prevent fatal errors if the query fails.
