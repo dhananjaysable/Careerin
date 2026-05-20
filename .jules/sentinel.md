@@ -1,0 +1,4 @@
+## 2024-05-18 - [SQL Injection & Sensitive Info Leak in apply.php]
+**Vulnerability:** SQL injection vulnerability in `apply.php` due to unsanitized `$_GET['id']` in a `SELECT` query and an `INSERT` query. Furthermore, `$conn->error` is printed on query failure, potentially leaking database schema details to an attacker.
+**Learning:** Even files seemingly protected by a simple session check (`empty($_SESSION['id_user'])`) can be highly vulnerable if they directly construct SQL queries from user input. Moreover, echoing database errors is a significant information disclosure risk that can aid an attacker in crafting specific SQLi payloads.
+**Prevention:** Always use parameterized statements (e.g., `mysqli_prepare`) when incorporating user input into SQL queries. Additionally, handle query failures gracefully by displaying generic error messages or redirecting the user, avoiding direct exposure of database error messages.
