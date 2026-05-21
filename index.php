@@ -480,12 +480,12 @@ require_once ("db.php");
                             class="small-box bg-[#C4DFDF] border-[2px] border-[#B7D3DF]  flex align-center justify-between rounded-xl hover:shadow">
                             <div class="inner text-gray-700">
                                 <?php
-                                $sql = "SELECT * FROM job_post";
+                                // ⚡ Bolt: optimized row counting from O(N) memory/data transfer to O(1) by using COUNT(*)
+                                $sql = "SELECT COUNT(*) AS total_count FROM job_post";
                                 $result = $conn->query($sql);
-                                if ($result->num_rows > 0) {
-                                    $totalno = $result->num_rows;
-                                } else {
-                                    $totalno = 0;
+                                $totalno = 0;
+                                if ($result && $row = $result->fetch_assoc()) {
+                                    $totalno = $row['total_count'];
                                 }
                                 ?>
                                 <h3>
@@ -506,12 +506,12 @@ require_once ("db.php");
                             class="small-box bg-[#C4DFDF] border-[2px] border-[#B7D3DF] flex align-center justify-between rounded-xl hover:shadow">
                             <div class="inner text-gray-700">
                                 <?php
-                                $sql = "SELECT * FROM company WHERE active='1'";
+                                // ⚡ Bolt: optimized row counting from O(N) memory/data transfer to O(1) by using COUNT(*)
+                                $sql = "SELECT COUNT(*) AS total_count FROM company WHERE active='1'";
                                 $result = $conn->query($sql);
-                                if ($result->num_rows > 0) {
-                                    $totalno = $result->num_rows;
-                                } else {
-                                    $totalno = 0;
+                                $totalno = 0;
+                                if ($result && $row = $result->fetch_assoc()) {
+                                    $totalno = $row['total_count'];
                                 }
                                 ?>
                                 <h3>
@@ -532,12 +532,12 @@ require_once ("db.php");
                             class="small-box bg-[#C4DFDF] border-[2px] border-[#B7D3DF] flex align-center justify-between rounded-xl hover:shadow">
                             <div class="inner text-gray-700">
                                 <?php
-                                $sql = "SELECT * FROM users WHERE resume!=''";
+                                // ⚡ Bolt: optimized row counting from O(N) memory/data transfer to O(1) by using COUNT(*)
+                                $sql = "SELECT COUNT(*) AS total_count FROM users WHERE resume!=''";
                                 $result = $conn->query($sql);
-                                if ($result->num_rows > 0) {
-                                    $totalno = $result->num_rows;
-                                } else {
-                                    $totalno = 0;
+                                $totalno = 0;
+                                if ($result && $row = $result->fetch_assoc()) {
+                                    $totalno = $row['total_count'];
                                 }
                                 ?>
                                 <h3>
@@ -558,12 +558,12 @@ require_once ("db.php");
                             class="small-box bg-[#C4DFDF] border-[2px] border-[#B7D3DF] flex align-center justify-between rounded-xl hover:shadow">
                             <div class="inner text-gray-700">
                                 <?php
-                                $sql = "SELECT * FROM users WHERE active='1'";
+                                // ⚡ Bolt: optimized row counting from O(N) memory/data transfer to O(1) by using COUNT(*)
+                                $sql = "SELECT COUNT(*) AS total_count FROM users WHERE active='1'";
                                 $result = $conn->query($sql);
-                                if ($result->num_rows > 0) {
-                                    $totalno = $result->num_rows;
-                                } else {
-                                    $totalno = 0;
+                                $totalno = 0;
+                                if ($result && $row = $result->fetch_assoc()) {
+                                    $totalno = $row['total_count'];
                                 }
                                 ?>
                                 <h3>
