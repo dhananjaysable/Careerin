@@ -142,12 +142,12 @@ require_once ("../db.php");
                                     <div class="info-box-content">
                                         <span class="info-box-text font-bold">Active Company Registered</span>
                                         <?php
-                                        $sql = "SELECT * FROM company WHERE active='1'";
+                                        // ⚡ Bolt: optimized row counting from O(N) memory/data transfer to O(1) by using COUNT(*)
+                                        $sql = "SELECT COUNT(*) AS total_count FROM company WHERE active='1'";
                                         $result = $conn->query($sql);
-                                        if ($result->num_rows > 0) {
-                                            $totalno = $result->num_rows;
-                                        } else {
-                                            $totalno = 0;
+                                        $totalno = 0;
+                                        if ($result && $row = $result->fetch_assoc()) {
+                                            $totalno = $row['total_count'];
                                         }
                                         ?>
                                         <span class="info-box-number">
@@ -163,12 +163,12 @@ require_once ("../db.php");
                                     <div class="info-box-content">
                                         <span class="info-box-text font-bold">Pending Company Approval</span>
                                         <?php
-                                        $sql = "SELECT * FROM company WHERE active='2'";
+                                        // ⚡ Bolt: optimized row counting from O(N) memory/data transfer to O(1) by using COUNT(*)
+                                        $sql = "SELECT COUNT(*) AS total_count FROM company WHERE active='2'";
                                         $result = $conn->query($sql);
-                                        if ($result->num_rows > 0) {
-                                            $totalno = $result->num_rows;
-                                        } else {
-                                            $totalno = 0;
+                                        $totalno = 0;
+                                        if ($result && $row = $result->fetch_assoc()) {
+                                            $totalno = $row['total_count'];
                                         }
                                         ?>
                                         <span class="info-box-number">
@@ -187,12 +187,12 @@ require_once ("../db.php");
                                     <div class="info-box-content">
                                         <span class="info-box-text font-bold">Registered Candidates</span>
                                         <?php
-                                        $sql = "SELECT * FROM users WHERE active='1'";
+                                        // ⚡ Bolt: optimized row counting from O(N) memory/data transfer to O(1) by using COUNT(*)
+                                        $sql = "SELECT COUNT(*) AS total_count FROM users WHERE active='1'";
                                         $result = $conn->query($sql);
-                                        if ($result->num_rows > 0) {
-                                            $totalno = $result->num_rows;
-                                        } else {
-                                            $totalno = 0;
+                                        $totalno = 0;
+                                        if ($result && $row = $result->fetch_assoc()) {
+                                            $totalno = $row['total_count'];
                                         }
                                         ?>
                                         <span class="info-box-number">
@@ -208,12 +208,12 @@ require_once ("../db.php");
                                     <div class="info-box-content">
                                         <span class="info-box-text font-bold">Pending Candidates Confirmation</span>
                                         <?php
-                                        $sql = "SELECT * FROM users WHERE active='0'";
+                                        // ⚡ Bolt: optimized row counting from O(N) memory/data transfer to O(1) by using COUNT(*)
+                                        $sql = "SELECT COUNT(*) AS total_count FROM users WHERE active='0'";
                                         $result = $conn->query($sql);
-                                        if ($result->num_rows > 0) {
-                                            $totalno = $result->num_rows;
-                                        } else {
-                                            $totalno = 0;
+                                        $totalno = 0;
+                                        if ($result && $row = $result->fetch_assoc()) {
+                                            $totalno = $row['total_count'];
                                         }
                                         ?>
                                         <span class="info-box-number">
@@ -229,12 +229,12 @@ require_once ("../db.php");
                                     <div class="info-box-content">
                                         <span class="info-box-text font-bold">Total Job Posts</span>
                                         <?php
-                                        $sql = "SELECT * FROM job_post";
+                                        // ⚡ Bolt: optimized row counting from O(N) memory/data transfer to O(1) by using COUNT(*)
+                                        $sql = "SELECT COUNT(*) AS total_count FROM job_post";
                                         $result = $conn->query($sql);
-                                        if ($result->num_rows > 0) {
-                                            $totalno = $result->num_rows;
-                                        } else {
-                                            $totalno = 0;
+                                        $totalno = 0;
+                                        if ($result && $row = $result->fetch_assoc()) {
+                                            $totalno = $row['total_count'];
                                         }
                                         ?>
                                         <span class="info-box-number">
@@ -250,12 +250,12 @@ require_once ("../db.php");
                                     <div class="info-box-content">
                                         <span class="info-box-text font-bold">Total Applications</span>
                                         <?php
-                                        $sql = "SELECT * FROM apply_job_post";
+                                        // ⚡ Bolt: optimized row counting from O(N) memory/data transfer to O(1) by using COUNT(*)
+                                        $sql = "SELECT COUNT(*) AS total_count FROM apply_job_post";
                                         $result = $conn->query($sql);
-                                        if ($result->num_rows > 0) {
-                                            $totalno = $result->num_rows;
-                                        } else {
-                                            $totalno = 0;
+                                        $totalno = 0;
+                                        if ($result && $row = $result->fetch_assoc()) {
+                                            $totalno = $row['total_count'];
                                         }
                                         ?>
                                         <span class="info-box-number">
