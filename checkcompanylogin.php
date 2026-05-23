@@ -50,7 +50,7 @@ if(isset($_POST)) {
 		}
  	} else {
  		//if no matching record found in user table then redirect them back to login page
- 		$_SESSION['loginError'] = $conn->error;
+		$_SESSION['loginError'] = "Invalid Email or Password";
  		header("Location: login-company.php");
 		exit();
  	}
