@@ -1,0 +1,4 @@
+## 2024-05-20 - SQL Injection via $_GET parameter in PHP Application
+**Vulnerability:** Found direct, unsanitized user inputs (`$_GET['id']` and `$_SESSION['id_user']`) being interpolated directly into raw `mysqli` queries (e.g., `SELECT ... WHERE id_jobpost='$_GET[id]'`). This leaves the application highly vulnerable to SQL injection (SQLi) attacks.
+**Learning:** `isset($_GET)` is an anti-pattern as it evaluates to true if the array exists, even if it is empty. Checking `isset($_GET['id'])` is required. Additionally, parameters passed into `bind_param` must be variables; directly passing array keys or expressions can result in standard warnings or errors in older PHP setups.
+**Prevention:** Always refactor raw interpolated `query()` executions to use parameterized queries (`prepare()`, `bind_param()`, `execute()`) with `mysqli` or PDO to enforce safe execution regardless of user input format.
