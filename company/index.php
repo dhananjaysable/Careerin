@@ -299,11 +299,11 @@ require_once ("../db.php");
                                     <div class="info-box-content">
                                         <span class="info-box-text">Job Posted</span>
                                         <?php
-                                        $sql = "SELECT * FROM job_post WHERE id_company='$_SESSION[id_company]'";
+                                        $sql = "SELECT COUNT(*) AS total FROM job_post WHERE id_company='$_SESSION[id_company]'";
                                         $result = $conn->query($sql);
-
-                                        if ($result->num_rows > 0) {
-                                            $total = $result->num_rows;
+                                        // ⚡ Bolt: optimized row counting from O(N) to O(1) by using COUNT(*) instead of SELECT *
+                                        if ($result && $row = $result->fetch_assoc()) {
+                                            $total = $row["total"];
                                         } else {
                                             $total = 0;
                                         }
@@ -321,11 +321,11 @@ require_once ("../db.php");
                                     <div class="info-box-content">
                                         <span class="info-box-text">Application For Jobs</span>
                                         <?php
-                                        $sql = "SELECT * FROM apply_job_post WHERE id_company='$_SESSION[id_company]'";
+                                        $sql = "SELECT COUNT(*) AS total FROM apply_job_post WHERE id_company='$_SESSION[id_company]'";
                                         $result = $conn->query($sql);
-
-                                        if ($result->num_rows > 0) {
-                                            $total = $result->num_rows;
+                                        // ⚡ Bolt: optimized row counting from O(N) to O(1) by using COUNT(*) instead of SELECT *
+                                        if ($result && $row = $result->fetch_assoc()) {
+                                            $total = $row["total"];
                                         } else {
                                             $total = 0;
                                         }
