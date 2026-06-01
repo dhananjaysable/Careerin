@@ -1,0 +1,3 @@
+## 2024-06-01 - Fix broken form labels on login pages
+**Learning:** Found multiple login forms (candidates, company, admin) where the `<label>`'s `for` attribute is incorrectly set to `floating_email` or `floating_password` instead of matching the `id` of the corresponding `<input>` (e.g. `id="email"`, `id="password"`, `id="username"`). This copy-paste error from a Tailwind component blocks screen readers and click-to-focus functionality.
+**Action:** When copying form components, always verify that `for` matches the exact `id` of the input field. We'll fix these across all login pages to ensure proper accessibility.
