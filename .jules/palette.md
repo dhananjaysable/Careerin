@@ -1,0 +1,3 @@
+## 2024-06-03 - Form Labels Missing Valid 'for' Attributes
+**Learning:** Found an accessibility issue pattern across login forms (`login-candidates.php`, `login-company.php`, `admin/index.php`) where the `<label>`'s `for` attribute (e.g., `for="floating_email"`) does not match the input's `id` attribute (e.g., `id="email"`). This breaks screen reader associations and clickable label area, likely caused by blindly copying Tailwind UI form snippets without updating IDs.
+**Action:** When working on forms in this repository, double-check that label `for` attributes exactly match their corresponding input `id` attributes. Fixing this improves keyboard and screen reader accessibility significantly.
