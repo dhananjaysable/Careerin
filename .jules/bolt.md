@@ -1,0 +1,3 @@
+## 2023-10-27 - O(N) memory anti-pattern via result->num_rows
+**Learning:** The PHP codebase frequently executes `SELECT *` queries solely to count records using `$result->num_rows`. This is a massive performance bottleneck, causing the database to send full row data over the network and into PHP memory, turning an O(1) counting operation into an O(N) memory and bandwidth operation.
+**Action:** Always replace pure counting queries with `SELECT COUNT(*) as ...` and fetch the resulting integer using `fetch_assoc()`. This prevents database and memory saturation, particularly on highly-trafficked dashboard pages.
