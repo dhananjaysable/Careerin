@@ -1,0 +1,3 @@
+## 2024-06-07 - Refactored `SELECT *` Dashboard Counts
+**Learning:** The application uses an anti-pattern of fetching the entire table contents (`SELECT * FROM table`) into PHP memory purely to get a count (`$result->num_rows`) for dashboard statistics. This is highly inefficient and risks OOM errors as database tables grow.
+**Action:** Replace `SELECT * FROM table` queries with `SELECT COUNT(*) AS total FROM table` across dashboard components (`index.php`, `admin/dashboard.php`, `company/index.php`) and fetch the single count value. This eliminates the O(N) memory allocation and network payload transfer for stats.
