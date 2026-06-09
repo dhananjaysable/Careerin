@@ -1,0 +1,5 @@
+## 2024-05-13 - Focus Styles and ARIA labels for Links
+
+**Learning:** Links styled as buttons (like 'Register' or 'Login' buttons in login.php/sign-up.php) are currently missing appropriate `aria-label`s, which can make them confusing for screen readers when their text is generic like "Login". Additionally, they lack clear focus indicators (`focus-visible:ring-2`, etc.) making keyboard navigation difficult. Many icon-only interactions might also be missing tooltips/ARIA labels. This application relies heavily on visually-styled `<a>` tags for navigation choices, and making these robust is a key micro-UX improvement.
+
+**Action:** Add `focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:outline-none` and appropriate `aria-label`s or visually hidden descriptions to main navigation and call-to-action buttons styled as links (like "Login" and "Register"). Use `title` for hover tooltips where applicable to provide extra context without changing visual design. Focus on `login.php` as it's a key entry point.

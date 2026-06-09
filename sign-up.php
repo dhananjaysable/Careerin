@@ -133,7 +133,8 @@ if (isset($_SESSION['id_user']) || isset($_SESSION['id_company'])) {
                                 </div>
                                 <div class="flex items-center justify-center">
                                     <a href="register-candidates.php"
-                                        class=" rounded-full shadow font-bold py-4 px-10 text-3xl bg-teal-600  text-white hover:text-white">
+                                        aria-label="Register as Candidate"
+                                        class=" rounded-full shadow font-bold py-4 px-10 text-3xl bg-teal-600  text-white hover:text-white focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:outline-none">
                                         Register
                                     </a>
                                 </div>
@@ -152,7 +153,8 @@ if (isset($_SESSION['id_user']) || isset($_SESSION['id_company'])) {
                                 </div>
                                 <div class="flex items-center justify-center">
                                     <a href="register-company.php"
-                                        class=" rounded-full shadow font-bold py-4 px-10 text-3xl bg-teal-600  text-white hover:text-white">
+                                        aria-label="Register as Company"
+                                        class=" rounded-full shadow font-bold py-4 px-10 text-3xl bg-teal-600  text-white hover:text-white focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:outline-none">
                                         Register
                                         <!-- <i class="fa fa-arrow-circle-right"></i> -->
                                     </a>
