@@ -239,12 +239,14 @@ require_once ("db.php");
 
                     <li class=" rounded-full">
                         <a href="login.php"
-                            class="bg-[hsla(0,0%,100%,.05)] text-[hsla(0, 0%, 100%, .4)] px-8 py-4  rounded-full  hover:text-gray-800 shadow font-bold custom-border">Login</a>
+                            aria-label="Go to Login page"
+                            class="bg-[hsla(0,0%,100%,.05)] text-[hsla(0, 0%, 100%, .4)] px-8 py-4  rounded-full  hover:text-gray-800 shadow font-bold custom-border focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:outline-none">Login</a>
                     </li>
                     <div class="ml-5">
                         <li class=" rounded-full  hover:bg-teal-700">
                             <a href="sign-up.php"
-                                class="rounded-full shadow font-bold py-4 px-8 bg-teal-600  text-white hover:text-white">Register</a>
+                                aria-label="Go to Registration page"
+                                class="rounded-full shadow font-bold py-4 px-8 bg-teal-600  text-white hover:text-white focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:outline-none">Register</a>
                         </li>
                     </div>
 

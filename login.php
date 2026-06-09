@@ -243,7 +243,8 @@ if (isset($_SESSION['id_user']) || isset($_SESSION['id_company'])) {
                                 </div>
                                 <div class="flex items-center justify-center custompositionicons">
                                     <a href="login-candidates.php"
-                                        class=" rounded-full shadow font-bold py-4 px-10 bg-teal-600 text-3xl  text-white hover:text-white">
+                                        aria-label="Login as Candidate"
+                                        class=" rounded-full shadow font-bold py-4 px-10 bg-teal-600 text-3xl  text-white hover:text-white focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:outline-none">
                                         Login
 
                                     </a>
@@ -262,7 +263,8 @@ if (isset($_SESSION['id_user']) || isset($_SESSION['id_company'])) {
                                 </div>
                                 <div class="flex items-center justify-center">
                                     <a href="login-company.php"
-                                        class=" rounded-full shadow font-bold py-4 px-10 text-3xl bg-teal-600  text-white hover:text-white">
+                                        aria-label="Login as Company"
+                                        class=" rounded-full shadow font-bold py-4 px-10 text-3xl bg-teal-600  text-white hover:text-white focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:outline-none">
                                         Login
                                     </a>
                                 </div>
@@ -280,7 +282,8 @@ if (isset($_SESSION['id_user']) || isset($_SESSION['id_company'])) {
                                 </div>
                                 <div class="flex items-center justify-center">
                                     <a href="admin/index.php"
-                                        class=" rounded-full shadow font-bold py-4 px-10 text-3xl bg-teal-600  text-white hover:text-white">
+                                        aria-label="Login as Admin"
+                                        class=" rounded-full shadow font-bold py-4 px-10 text-3xl bg-teal-600  text-white hover:text-white focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:outline-none">
                                         Login
                                     </a>
                                 </div>
