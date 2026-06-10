@@ -7,7 +7,7 @@ require_once ("db.php");
 $limit = 4;
 
 if (isset($_GET["page"])) {
-  $page = $_GET['page'];
+  $page = (int)$_GET['page'];
 } else {
   $page = 1;
 }
@@ -17,14 +17,20 @@ $start_from = ($page - 1) * $limit;
 
 if (isset($_GET['filter']) && $_GET['filter'] == 'city') {
 
-  $sql = "SELECT * FROM company WHERE city='$_GET[search]'";
+  $sql = "SELECT * FROM company WHERE city=?";
+  $stmt = $conn->prepare($sql);
+  $stmt->bind_param("s", $_GET['search']);
+  $stmt->execute();
+  $result = $stmt->get_result();
 
-  $result = $conn->query($sql);
-  if ($result->num_rows > 0) {
+  if ($result && $result->num_rows > 0) {
     while ($row1 = $result->fetch_assoc()) {
-      $sql1 = "SELECT * FROM job_post WHERE id_company>='$row1[id_company]' LIMIT $start_from, $limit";
-      $result1 = $conn->query($sql1);
-      if ($result1->num_rows > 0) {
+      $sql1 = "SELECT * FROM job_post WHERE id_company>=? LIMIT ?, ?";
+      $stmt1 = $conn->prepare($sql1);
+      $stmt1->bind_param("iii", $row1['id_company'], $start_from, $limit);
+      $stmt1->execute();
+      $result1 = $stmt1->get_result();
+      if ($result1 && $result1->num_rows > 0) {
         while ($row = $result1->fetch_assoc()) {
           ?>
 
@@ -52,22 +58,32 @@ if (isset($_GET['filter']) && $_GET['filter'] == 'city') {
 
   if (isset($_GET['filter']) && $_GET['filter'] == 'searchBar') {
 
-    $search = $_GET['search'];
-    $sql = "SELECT * FROM job_post WHERE jobtitle LIKE '%$search%' LIMIT $start_from, $limit";
-
+    $search = "%" . $_GET['search'] . "%";
+    $sql = "SELECT * FROM job_post WHERE jobtitle LIKE ? LIMIT ?, ?";
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("sii", $search, $start_from, $limit);
 
   } else if (isset($_GET['filter']) && $_GET['filter'] == 'experience') {
 
-    $sql = "SELECT * FROM job_post WHERE experience>='$_GET[search]' LIMIT $start_from, $limit";
+    $sql = "SELECT * FROM job_post WHERE experience>=? LIMIT ?, ?";
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("sii", $_GET['search'], $start_from, $limit);
 
   }
 
-  $result = $conn->query($sql);
-  if ($result->num_rows > 0) {
+  if (isset($stmt)) {
+    $stmt->execute();
+    $result = $stmt->get_result();
+  }
+
+  if (isset($result) && $result && $result->num_rows > 0) {
     while ($row = $result->fetch_assoc()) {
-      $sql1 = "SELECT * FROM company WHERE id_company='$row[id_company]'";
-      $result1 = $conn->query($sql1);
-      if ($result1->num_rows > 0) {
+      $sql1 = "SELECT * FROM company WHERE id_company=?";
+      $stmt1 = $conn->prepare($sql1);
+      $stmt1->bind_param("i", $row['id_company']);
+      $stmt1->execute();
+      $result1 = $stmt1->get_result();
+      if ($result1 && $result1->num_rows > 0) {
         while ($row1 = $result1->fetch_assoc()) {
           ?>
 
