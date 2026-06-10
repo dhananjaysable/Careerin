@@ -1,0 +1,3 @@
+## 2024-06-10 - N+1 query and counting rows optimization
+**Learning:** Found multiple places in the codebase where an O(N) N+1 query pattern is used to join job posts and companies (e.g., `SELECT * FROM job_post` inside a loop fetching company details via `SELECT * FROM company WHERE id_company=X`). Also, `SELECT * FROM table` is used purely to count rows via `$result->num_rows`. The `COUNT(*)` function combined with `INNER JOIN` provides measurable performance improvements without sacrificing code readability.
+**Action:** Replace `SELECT *` counting queries with `SELECT COUNT(*) AS total` queries. Replace N+1 queries with `INNER JOIN`.
