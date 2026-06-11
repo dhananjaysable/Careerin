@@ -142,10 +142,11 @@ require_once ("../db.php");
                                     <div class="info-box-content">
                                         <span class="info-box-text font-bold">Active Company Registered</span>
                                         <?php
-                                        $sql = "SELECT * FROM company WHERE active='1'";
+                                        // ⚡ Bolt: Replace SELECT * fetching entire table with COUNT(*) for performance
+                                        $sql = "SELECT COUNT(*) AS total FROM company WHERE active='1'";
                                         $result = $conn->query($sql);
-                                        if ($result->num_rows > 0) {
-                                            $totalno = $result->num_rows;
+                                        if ($result && ($row = $result->fetch_assoc())) {
+                                            $totalno = $row['total'];
                                         } else {
                                             $totalno = 0;
                                         }
@@ -163,10 +164,11 @@ require_once ("../db.php");
                                     <div class="info-box-content">
                                         <span class="info-box-text font-bold">Pending Company Approval</span>
                                         <?php
-                                        $sql = "SELECT * FROM company WHERE active='2'";
+                                        // ⚡ Bolt: Replace SELECT * fetching entire table with COUNT(*) for performance
+                                        $sql = "SELECT COUNT(*) AS total FROM company WHERE active='2'";
                                         $result = $conn->query($sql);
-                                        if ($result->num_rows > 0) {
-                                            $totalno = $result->num_rows;
+                                        if ($result && ($row = $result->fetch_assoc())) {
+                                            $totalno = $row['total'];
                                         } else {
                                             $totalno = 0;
                                         }
@@ -187,10 +189,11 @@ require_once ("../db.php");
                                     <div class="info-box-content">
                                         <span class="info-box-text font-bold">Registered Candidates</span>
                                         <?php
-                                        $sql = "SELECT * FROM users WHERE active='1'";
+                                        // ⚡ Bolt: Replace SELECT * fetching entire table with COUNT(*) for performance
+                                        $sql = "SELECT COUNT(*) AS total FROM users WHERE active='1'";
                                         $result = $conn->query($sql);
-                                        if ($result->num_rows > 0) {
-                                            $totalno = $result->num_rows;
+                                        if ($result && ($row = $result->fetch_assoc())) {
+                                            $totalno = $row['total'];
                                         } else {
                                             $totalno = 0;
                                         }
@@ -208,10 +211,11 @@ require_once ("../db.php");
                                     <div class="info-box-content">
                                         <span class="info-box-text font-bold">Pending Candidates Confirmation</span>
                                         <?php
-                                        $sql = "SELECT * FROM users WHERE active='0'";
+                                        // ⚡ Bolt: Replace SELECT * fetching entire table with COUNT(*) for performance
+                                        $sql = "SELECT COUNT(*) AS total FROM users WHERE active='0'";
                                         $result = $conn->query($sql);
-                                        if ($result->num_rows > 0) {
-                                            $totalno = $result->num_rows;
+                                        if ($result && ($row = $result->fetch_assoc())) {
+                                            $totalno = $row['total'];
                                         } else {
                                             $totalno = 0;
                                         }
@@ -229,10 +233,11 @@ require_once ("../db.php");
                                     <div class="info-box-content">
                                         <span class="info-box-text font-bold">Total Job Posts</span>
                                         <?php
-                                        $sql = "SELECT * FROM job_post";
+                                        // ⚡ Bolt: Replace SELECT * fetching entire table with COUNT(*) for performance
+                                        $sql = "SELECT COUNT(*) AS total FROM job_post";
                                         $result = $conn->query($sql);
-                                        if ($result->num_rows > 0) {
-                                            $totalno = $result->num_rows;
+                                        if ($result && ($row = $result->fetch_assoc())) {
+                                            $totalno = $row['total'];
                                         } else {
                                             $totalno = 0;
                                         }
@@ -250,10 +255,11 @@ require_once ("../db.php");
                                     <div class="info-box-content">
                                         <span class="info-box-text font-bold">Total Applications</span>
                                         <?php
-                                        $sql = "SELECT * FROM apply_job_post";
+                                        // ⚡ Bolt: Replace SELECT * fetching entire table with COUNT(*) for performance
+                                        $sql = "SELECT COUNT(*) AS total FROM apply_job_post";
                                         $result = $conn->query($sql);
-                                        if ($result->num_rows > 0) {
-                                            $totalno = $result->num_rows;
+                                        if ($result && ($row = $result->fetch_assoc())) {
+                                            $totalno = $row['total'];
                                         } else {
                                             $totalno = 0;
                                         }
