@@ -259,7 +259,7 @@ require_once ("db.php");
                                 class=" w-[50%] mt-10 border-0 h-12 shadow px-8 py-10 text-2xl rounded-full bg-[#F1F4F6] dark:text-gray-800 focus:border-0 focus:shadow "
                                 placeholder="Search job...">
 
-                            <button id="searchBtn" type="button" class="">
+                            <button id="searchBtn" type="button" class="" aria-label="Search job">
                                 <svg class="text-slate-600  w-8 absolute top-5 right-[27%] mt-10 h-10 fill-current"
                                     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
                                     version="1.1" x="0px" y="0px" viewBox="0 0 56.966 56.966"
