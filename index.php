@@ -480,13 +480,15 @@ require_once ("db.php");
                             class="small-box bg-[#C4DFDF] border-[2px] border-[#B7D3DF]  flex align-center justify-between rounded-xl hover:shadow">
                             <div class="inner text-gray-700">
                                 <?php
-                                $sql = "SELECT * FROM job_post";
-                                $result = $conn->query($sql);
-                                if ($result->num_rows > 0) {
-                                    $totalno = $result->num_rows;
-                                } else {
-                                    $totalno = 0;
-                                }
+                                // ⚡ Bolt: Replace SELECT * with SELECT COUNT(*) for performance.
+                                        $sql = "SELECT COUNT(*) AS total FROM job_post";
+                                        $result = $conn->query($sql);
+                                        if ($result && $result->num_rows > 0) {
+                                            $row = $result->fetch_assoc();
+                                            $totalno = $row['total'];
+                                        } else {
+                                            $totalno = 0;
+                                        }
                                 ?>
                                 <h3>
                                     <?php echo $totalno; ?>
@@ -506,13 +508,15 @@ require_once ("db.php");
                             class="small-box bg-[#C4DFDF] border-[2px] border-[#B7D3DF] flex align-center justify-between rounded-xl hover:shadow">
                             <div class="inner text-gray-700">
                                 <?php
-                                $sql = "SELECT * FROM company WHERE active='1'";
-                                $result = $conn->query($sql);
-                                if ($result->num_rows > 0) {
-                                    $totalno = $result->num_rows;
-                                } else {
-                                    $totalno = 0;
-                                }
+                                // ⚡ Bolt: Replace SELECT * with SELECT COUNT(*) for performance.
+                                        $sql = "SELECT COUNT(*) AS total FROM company WHERE active='1'";
+                                        $result = $conn->query($sql);
+                                        if ($result && $result->num_rows > 0) {
+                                            $row = $result->fetch_assoc();
+                                            $totalno = $row['total'];
+                                        } else {
+                                            $totalno = 0;
+                                        }
                                 ?>
                                 <h3>
                                     <?php echo $totalno; ?>
@@ -532,13 +536,15 @@ require_once ("db.php");
                             class="small-box bg-[#C4DFDF] border-[2px] border-[#B7D3DF] flex align-center justify-between rounded-xl hover:shadow">
                             <div class="inner text-gray-700">
                                 <?php
-                                $sql = "SELECT * FROM users WHERE resume!=''";
-                                $result = $conn->query($sql);
-                                if ($result->num_rows > 0) {
-                                    $totalno = $result->num_rows;
-                                } else {
-                                    $totalno = 0;
-                                }
+                                // ⚡ Bolt: Replace SELECT * with SELECT COUNT(*) for performance.
+                                        $sql = "SELECT COUNT(*) AS total FROM users WHERE resume!=''";
+                                        $result = $conn->query($sql);
+                                        if ($result && $result->num_rows > 0) {
+                                            $row = $result->fetch_assoc();
+                                            $totalno = $row['total'];
+                                        } else {
+                                            $totalno = 0;
+                                        }
                                 ?>
                                 <h3>
                                     <?php echo $totalno; ?>
@@ -558,13 +564,15 @@ require_once ("db.php");
                             class="small-box bg-[#C4DFDF] border-[2px] border-[#B7D3DF] flex align-center justify-between rounded-xl hover:shadow">
                             <div class="inner text-gray-700">
                                 <?php
-                                $sql = "SELECT * FROM users WHERE active='1'";
-                                $result = $conn->query($sql);
-                                if ($result->num_rows > 0) {
-                                    $totalno = $result->num_rows;
-                                } else {
-                                    $totalno = 0;
-                                }
+                                // ⚡ Bolt: Replace SELECT * with SELECT COUNT(*) for performance.
+                                        $sql = "SELECT COUNT(*) AS total FROM users WHERE active='1'";
+                                        $result = $conn->query($sql);
+                                        if ($result && $result->num_rows > 0) {
+                                            $row = $result->fetch_assoc();
+                                            $totalno = $row['total'];
+                                        } else {
+                                            $totalno = 0;
+                                        }
                                 ?>
                                 <h3>
                                     <?php echo $totalno; ?>
