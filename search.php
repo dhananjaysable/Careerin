@@ -7,7 +7,7 @@ require_once ("db.php");
 $limit = 4;
 
 if (isset($_GET["page"])) {
-  $page = $_GET['page'];
+  $page = (int)$_GET['page'];
 } else {
   $page = 1;
 }
@@ -17,9 +17,11 @@ $start_from = ($page - 1) * $limit;
 
 if (isset($_GET['filter']) && $_GET['filter'] == 'city') {
 
-  $sql = "SELECT * FROM company WHERE city='$_GET[search]'";
-
-  $result = $conn->query($sql);
+  // Security enhancement: Prevent SQL injection via prepared statements
+  $stmt = $conn->prepare("SELECT * FROM company WHERE city=?");
+  $stmt->bind_param("s", $_GET['search']);
+  $stmt->execute();
+  $result = $stmt->get_result();
   if ($result->num_rows > 0) {
     while ($row1 = $result->fetch_assoc()) {
       $sql1 = "SELECT * FROM job_post WHERE id_company>='$row1[id_company]' LIMIT $start_from, $limit";
@@ -52,17 +54,26 @@ if (isset($_GET['filter']) && $_GET['filter'] == 'city') {
 
   if (isset($_GET['filter']) && $_GET['filter'] == 'searchBar') {
 
-    $search = $_GET['search'];
-    $sql = "SELECT * FROM job_post WHERE jobtitle LIKE '%$search%' LIMIT $start_from, $limit";
-
+    $search = "%" . $_GET['search'] . "%";
+    // Security enhancement: Prevent SQL injection via prepared statements
+    $stmt = $conn->prepare("SELECT * FROM job_post WHERE jobtitle LIKE ? LIMIT ?, ?");
+    $stmt->bind_param("sii", $search, $start_from, $limit);
 
   } else if (isset($_GET['filter']) && $_GET['filter'] == 'experience') {
 
-    $sql = "SELECT * FROM job_post WHERE experience>='$_GET[search]' LIMIT $start_from, $limit";
+    // Security enhancement: Prevent SQL injection via prepared statements
+    $stmt = $conn->prepare("SELECT * FROM job_post WHERE experience>=? LIMIT ?, ?");
+    $stmt->bind_param("sii", $_GET['search'], $start_from, $limit);
 
   }
 
-  $result = $conn->query($sql);
+  if (isset($stmt)) {
+    $stmt->execute();
+    $result = $stmt->get_result();
+  } else {
+    // Fallback empty result
+    $result = $conn->query("SELECT * FROM job_post WHERE 1=0");
+  }
   if ($result->num_rows > 0) {
     while ($row = $result->fetch_assoc()) {
       $sql1 = "SELECT * FROM company WHERE id_company='$row[id_company]'";
