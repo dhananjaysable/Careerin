@@ -1,0 +1,3 @@
+## 2024-05-17 - Add aria-label and keyboard focus to absolutely positioned icon buttons
+**Learning:** Icon-only `<button>` elements positioned absolutely inside input wrappers frequently lack `aria-label`, `aria-hidden` attributes on inner SVGs, and visual focus states.
+**Action:** When applying accessibility enhancements (e.g., `focus-visible:ring-2`) to absolutely positioned icon-only buttons, check if the positioning and sizing classes (like `w-8 h-10 absolute top-5`) are applied to the inner `<svg>`. If so, these classes must be moved from the `<svg>` to the parent `<button>` to ensure the keyboard focus ring correctly wraps the icon. Additionally, always add `aria-hidden="true"` to the inner SVG.
