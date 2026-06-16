@@ -1,0 +1,3 @@
+## 2024-05-24 - Positioning classes on SVGs inside absolute buttons
+**Learning:** Icon-only absolute-positioned buttons often have their sizing and positioning classes placed directly on the inner SVG instead of the `<button>` itself. This causes accessibility tools and focus indicators (`focus-visible:ring-2`) to behave poorly because the button's bounding box is incorrect (often 0x0 or offset).
+**Action:** When adding accessibility features to these types of buttons, always move positioning and sizing classes (like `w-8 absolute top-5 right-[27%] mt-10 h-10`) from the `<svg>` up to the parent `<button>` element.
