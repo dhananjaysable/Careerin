@@ -1,0 +1,4 @@
+## 2024-06-16 - Prevent Database Leakage and SQL Injection in User Interactions
+**Vulnerability:** Direct string interpolation used in `apply.php` allows critical SQL injection via `$_GET[id]`. Additionally, `$conn->error` is echoed out directly, leaking DB internals on failure.
+**Learning:** The legacy database approach used in this app frequently combines multiple queries per action. Unsanitized inputs propagate across queries, making prepared statements mandatory for all user inputs. Echoing `$conn->error` provides useful reconnaissance for attackers during injection attempts.
+**Prevention:** Always use parameterized queries (`$stmt->bind_param()`) when reading or writing database records involving user input. Never echo detailed database connection errors; use generic user-facing messages instead.
