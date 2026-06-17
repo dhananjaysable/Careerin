@@ -1,0 +1,4 @@
+## 2026-06-17 - Unsanitized $_GET inputs in Administration Queries
+**Vulnerability:** Critical SQL Injection found in admin actions (like delete-company.php) where unsanitized $_GET parameters were directly interpolated into SQL DELETE/UPDATE queries, allowing an attacker to manipulate the query logic (e.g., deleting all records).
+**Learning:** Direct string interpolation of user inputs, especially in destructive queries like DELETE, is pervasive in legacy code. Even if an action is behind an admin check, it can still be exploited via CSRF or if an admin is tricked into clicking a link, multiplying the impact.
+**Prevention:** Always use `mysqli` prepared statements with `$stmt->bind_param()` for all database queries involving user input, explicitly defining the expected data type (e.g., 'i' for integers).
