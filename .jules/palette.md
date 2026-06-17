@@ -1,0 +1,3 @@
+## 2024-06-17 - Add aria-label to icon-only search button
+**Learning:** Icon-only buttons in this codebase, specifically the search button in `jobs.php`, lack `aria-label`s, making them inaccessible to screen readers. Furthermore, the absolute positioning classes applied to the inner `<svg>` instead of the `<button>` make it difficult to add proper focus visible states for keyboard accessibility without breaking the layout.
+**Action:** When adding accessibility to absolutely positioned icon-only buttons, check if the positioning/sizing classes are on the `<svg>`. If so, move them to the parent `<button>` and add standard focus classes (like `focus-visible:ring-2`) and an appropriate `aria-label`.

@@ -1,0 +1,27 @@
+[Wed Jun 17 12:33:14 2026] PHP 8.3.6 Development Server (http://localhost:8000) started
+[Wed Jun 17 12:33:29 2026] [::1]:48658 Accepted
+[Wed Jun 17 12:33:29 2026] PHP Warning:  Undefined variable $conn in /app/jobs.php on line 289
+[Wed Jun 17 12:33:29 2026] PHP Fatal error:  Uncaught Error: Call to a member function query() on null in /app/jobs.php:289
+Stack trace:
+#0 {main}
+  thrown in /app/jobs.php on line 289
+[Wed Jun 17 12:33:29 2026] [::1]:48658 [200]: GET /jobs.php - Uncaught Error: Call to a member function query() on null in /app/jobs.php:289
+Stack trace:
+#0 {main}
+  thrown in /app/jobs.php on line 289
+[Wed Jun 17 12:33:29 2026] [::1]:48658 Closing
+[Wed Jun 17 12:33:29 2026] [::1]:48662 Accepted
+[Wed Jun 17 12:33:29 2026] [::1]:48678 Accepted
+[Wed Jun 17 12:33:29 2026] [::1]:48682 Accepted
+[Wed Jun 17 12:33:29 2026] [::1]:48696 Accepted
+[Wed Jun 17 12:33:29 2026] [::1]:48702 Accepted
+[Wed Jun 17 12:33:29 2026] [::1]:48662 [200]: GET /css/AdminLTE.min.css
+[Wed Jun 17 12:33:29 2026] [::1]:48678 [200]: GET /css/_all-skins.min.css
+[Wed Jun 17 12:33:29 2026] [::1]:48682 [200]: GET /css/custom.css
+[Wed Jun 17 12:33:29 2026] [::1]:48662 Closing
+[Wed Jun 17 12:33:29 2026] [::1]:48678 Closing
+[Wed Jun 17 12:33:29 2026] [::1]:48682 Closing
+[Wed Jun 17 12:33:29 2026] [::1]:48696 [200]: GET /css/stl.css
+[Wed Jun 17 12:33:29 2026] [::1]:48696 Closing
+[Wed Jun 17 12:33:29 2026] [::1]:48702 [200]: GET /logo.png
+[Wed Jun 17 12:33:29 2026] [::1]:48702 Closing
