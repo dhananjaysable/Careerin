@@ -16,9 +16,11 @@ if(isset($_POST)) {
 	//Encrypt Password
 	$password = base64_encode(strrev(md5($password)));
 
-	//sql query to check company login
-	$sql = "SELECT id_company, companyname, email, active FROM company WHERE email='$email' AND password='$password'";
-	$result = $conn->query($sql);
+	//sql query to check company login (Fixed SQL Injection vulnerability by Sentinel)
+	$stmt = $conn->prepare("SELECT id_company, companyname, email, active FROM company WHERE email=? AND password=?");
+	$stmt->bind_param("ss", $email, $password);
+	$stmt->execute();
+	$result = $stmt->get_result();
 
 	//if company table has this this login details
 	if($result->num_rows > 0) {

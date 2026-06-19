@@ -16,9 +16,11 @@ if(isset($_POST)) {
 	//Encrypt Password
 	// $password = base64_encode(strrev(md5($password)));
 
-	//sql query to check user login
-	$sql = "SELECT * FROM admin WHERE username='$username' AND password='$password'";
-	$result = $conn->query($sql);
+	//sql query to check user login (Fixed SQL Injection vulnerability by Sentinel)
+	$stmt = $conn->prepare("SELECT * FROM admin WHERE username=? AND password=?");
+	$stmt->bind_param("ss", $username, $password);
+	$stmt->execute();
+	$result = $stmt->get_result();
 
 	//if user table has this this login details
 	if($result->num_rows > 0) {
