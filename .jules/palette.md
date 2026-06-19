@@ -1,0 +1,3 @@
+## 2025-02-14 - Icon-only absolute positioning pattern
+**Learning:** Icon-only buttons positioned absolutely inside input wrappers in this app frequently have sizing and positioning classes applied to the inner `<svg>` rather than the `<button>`. This causes the keyboard focus ring to fail to wrap the icon properly and they lack `aria-label`/`aria-hidden` attributes.
+**Action:** Move positioning/sizing classes (e.g. `w-8 absolute top-5...`) to the parent `<button>`, apply `focus-visible:ring-2` to the button for keyboard visibility, add `aria-label` to the `<button>`, and `aria-hidden="true"` to the inner `<svg>`.
