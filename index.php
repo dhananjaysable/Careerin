@@ -326,14 +326,13 @@ require_once ("db.php");
                             Latest Jobs</h1>
                         <?php
 
-                        $sql = "SELECT * FROM job_post Order By Rand() Limit 7";
+                        // Bolt Performance Optimization: Replace N+1 query with a single INNER JOIN
+                        // This reduces the number of database queries from O(N) to O(1), improving load time
+                        $sql = "SELECT job_post.*, company.name, company.companyname, company.country, company.state, company.city, company.contactno, company.website, company.email, company.aboutme, company.logo, company.active FROM job_post INNER JOIN company ON job_post.id_company = company.id_company ORDER BY RAND() LIMIT 7";
                         $result = $conn->query($sql);
                         if ($result->num_rows > 0) {
                             while ($row = $result->fetch_assoc()) {
-                                $sql1 = "SELECT * FROM company WHERE id_company='$row[id_company]'";
-                                $result1 = $conn->query($sql1);
-                                if ($result1->num_rows > 0) {
-                                    while ($row1 = $result1->fetch_assoc()) {
+                                $row1 = $row;
                                         ?>
                         <div
                             class="attachment-block mt-6 bg-[#D2E9E9] text-black border-[1px] border-[#B7D3DF] clearfix shadow  rounded-2xl p-5">
@@ -360,8 +359,6 @@ require_once ("db.php");
                             </div>
                         </div>
                         <?php
-                                    }
-                                }
                             }
                         }
                         ?>
