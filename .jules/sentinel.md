@@ -1,0 +1,4 @@
+## 2024-05-24 - SQL Injection in Direct String Interpolation
+**Vulnerability:** Direct string interpolation of `$_GET` variables into SQL queries (e.g., `SELECT * FROM job_post WHERE id_jobpost='$_GET[id]'`) leads to CRITICAL SQL injection vulnerabilities, allowing attackers to execute arbitrary SQL commands.
+**Learning:** This project frequently uses unsafe query construction instead of prepared statements. This is particularly dangerous for inputs directly controlled by the user via the URL. Additionally, raw database errors (`$conn->error`) are leaked directly to the user when queries fail.
+**Prevention:** Always use `mysqli` prepared statements with `bind_param()` for all inputs, ensuring correct types are bound (e.g., 'i' for integers, 's' for strings). Never leak raw database errors in production; log them securely and return generic error messages to the user.
