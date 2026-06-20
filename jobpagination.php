@@ -14,14 +14,22 @@ if (isset($_GET["page"])) {
 
 $start_from = ($page - 1) * $limit;
 
-$sql = "SELECT * FROM job_post LIMIT $start_from, $limit";
+// ⚡ Bolt Performance Optimization:
+// Replaced N+1 query loop with a single INNER JOIN.
+// This reduces the number of database queries from (1 + N) to exactly 1 query, significantly improving pagination load time.
+$sql = "SELECT job_post.*, company.companyname, company.city, company.logo
+        FROM job_post
+        INNER JOIN company ON job_post.id_company = company.id_company
+        LIMIT $start_from, $limit";
 $result = $conn->query($sql);
 if ($result->num_rows > 0) {
   while ($row = $result->fetch_assoc()) {
-    $sql1 = "SELECT * FROM company WHERE id_company='$row[id_company]'";
-    $result1 = $conn->query($sql1);
-    if ($result1->num_rows > 0) {
-      while ($row1 = $result1->fetch_assoc()) {
+    // Re-assign specific company columns to $row1 to preserve existing HTML view logic
+    $row1 = array(
+      'companyname' => $row['companyname'],
+      'city' => $row['city'],
+      'logo' => $row['logo']
+    );
         ?>
 
 <div class="rounded-xl bg-[#F1F9F9] ">
@@ -47,8 +55,6 @@ if ($result->num_rows > 0) {
 </div>
 
 <?php
-      }
-    }
   }
 }
 
