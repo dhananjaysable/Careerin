@@ -1,0 +1,3 @@
+## 2024-05-18 - N+1 Query Anti-Pattern
+**Learning:** The codebase frequently exhibits the N+1 query performance anti-pattern, using nested `while` loops and separate SQL queries to fetch relational data (like job posts and company details). Table schemas share column names (like `id_company`), causing data collisions if `SELECT *` is used in joins.
+**Action:** Fix these bottlenecks by refactoring separate queries into a single `INNER JOIN` query, explicitly selecting specific columns (e.g., `company.companyname, company.city, company.logo`) instead of using wildcards (`company.*`), and preserving existing variable assignments (e.g., `$row1 = $row;`) to maintain frontend HTML compatibility.
