@@ -255,8 +255,13 @@ require_once ("db.php");
 
         <?php
 
-        $sql = "SELECT * FROM job_post INNER JOIN company ON job_post.id_company=company.id_company WHERE id_jobpost='$_GET[id]'";
-        $result = $conn->query($sql);
+        // Security fix: Use prepared statement to prevent SQL Injection
+        $id = (int)$_GET['id'];
+        $stmt = $conn->prepare("SELECT * FROM job_post INNER JOIN company ON job_post.id_company=company.id_company WHERE id_jobpost=?");
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
+        $result = $stmt->get_result();
+
         if ($result->num_rows > 0) {
             while ($row = $result->fetch_assoc()) {
                 ?>
