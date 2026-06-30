@@ -14,14 +14,13 @@ if (isset($_GET["page"])) {
 
 $start_from = ($page - 1) * $limit;
 
-$sql = "SELECT * FROM job_post LIMIT $start_from, $limit";
+// ⚡ Bolt Optimization: Fix N+1 query problem by using INNER JOIN
+// Reduces queries from 1+N to 1, significantly improving page load performance.
+$sql = "SELECT job_post.*, company.companyname, company.city, company.logo FROM job_post INNER JOIN company ON job_post.id_company = company.id_company LIMIT $start_from, $limit";
 $result = $conn->query($sql);
 if ($result->num_rows > 0) {
   while ($row = $result->fetch_assoc()) {
-    $sql1 = "SELECT * FROM company WHERE id_company='$row[id_company]'";
-    $result1 = $conn->query($sql1);
-    if ($result1->num_rows > 0) {
-      while ($row1 = $result1->fetch_assoc()) {
+    $row1 = $row;
         ?>
 
 <div class="rounded-xl bg-[#F1F9F9] ">
@@ -47,8 +46,6 @@ if ($result->num_rows > 0) {
 </div>
 
 <?php
-      }
-    }
   }
 }
 
