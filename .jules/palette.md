@@ -1,0 +1,3 @@
+## 2023-10-24 - Add ARIA label to search button
+**Learning:** Icon-only buttons need an ARIA label so screen reader users know what they do. Inner SVGs should have `aria-hidden="true"` so they aren't announced redundantly or strangely. The button should have keyboard focus styles `focus-visible:ring-2`. Positioning classes `absolute top-5 right-[27%]` on the SVG inside the button interfere with the focus ring on the parent button; these positioning classes should be moved to the button itself, and the SVG can be sized inside the button.
+**Action:** Move positioning classes to the button, add `aria-label`, `focus-visible:ring-2`, and set `aria-hidden="true"` on the SVG.
