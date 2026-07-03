@@ -1,0 +1,3 @@
+## 2024-07-03 - Floating Label Attribute Mismatch
+**Learning:** Tailwind floating label components copied from templates often have hardcoded mismatching `for` attributes (like `floating_email`) that don't match the actual input `id`. This breaks the fundamental accessibility connection between a label and its input, meaning screen readers won't announce the input correctly and clicking the label won't focus the input.
+**Action:** Always verify that every `<label>`'s `for` attribute exactly matches the `id` of its corresponding `<input>`, especially when adopting pre-built floating label design patterns in Tailwind.
