@@ -1,0 +1,4 @@
+## 2024-06-11 - Critical SQL Injection in Search Pagination and Filters
+**Vulnerability:** The application is highly vulnerable to SQL injection through unescaped user inputs directly interpolated into `SELECT` queries across various components, including `search.php`. Specifically, search parameters and pagination parameters (`page`) are not validated or cast properly, allowing for query manipulation.
+**Learning:** Legacy PHP codebases frequently rely on direct string interpolation rather than parameterized queries, presenting critical attack vectors in user-facing endpoints.
+**Prevention:** Always use parameterized queries (`mysqli->prepare()` and `$stmt->bind_param()`) for dynamic data in SQL queries. In addition, explicitly cast numerical inputs like pagination indices to integers (e.g., `(int)$_GET['page']`).
