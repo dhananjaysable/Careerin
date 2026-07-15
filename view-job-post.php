@@ -255,7 +255,9 @@ require_once ("db.php");
 
         <?php
 
-        $sql = "SELECT * FROM job_post INNER JOIN company ON job_post.id_company=company.id_company WHERE id_jobpost='$_GET[id]'";
+        // 🛡️ Sentinel: Fix SQL injection by casting ID to integer
+        $job_id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
+        $sql = "SELECT * FROM job_post INNER JOIN company ON job_post.id_company=company.id_company WHERE id_jobpost='$job_id'";
         $result = $conn->query($sql);
         if ($result->num_rows > 0) {
             while ($row = $result->fetch_assoc()) {
