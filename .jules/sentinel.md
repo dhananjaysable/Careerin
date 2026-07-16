@@ -1,0 +1,4 @@
+## 2024-05-24 - SQL Injection in Apply Endpoint
+**Vulnerability:** Critical SQL injection vulnerability found in `apply.php` where `$_GET['id']` was concatenated directly into multiple SQL queries (`SELECT` and `INSERT`) without any sanitization or type checking.
+**Learning:** Legacy PHP applications often rely on unsanitized `$_GET` or `$_POST` variables for database queries. While prepared statements are ideal, type casting numeric identifiers (like `(int)`) is an effective and minimal-risk mitigation in these older structures. Furthermore, any testing scripts simulating authentication (like hardcoding `$_SESSION`) must be strictly removed before submission to avoid creating backdoor vulnerabilities.
+**Prevention:** Always validate and sanitize user input before database interpolation. For numeric identifiers, enforce an `(int)` cast. Ensure all temporary scripts and mocks are cleaned up before final review.
