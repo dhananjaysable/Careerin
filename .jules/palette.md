@@ -1,0 +1,3 @@
+## 2024-03-24 - Accessibility Fix: Label-to-Input Linkage in Floating Forms
+**Learning:** When using floating label implementations (like Tailwind CSS peer classes), the `for` attribute of the `<label>` MUST match the `id` attribute of the `<input>` it corresponds to. In this app, many login forms had `id="email"` or `id="username"`, but the label had `for="floating_email"`, or `id="password"` and `for="floating_password"`. This breaks screen reader association and clicking the label doesn't focus the input.
+**Action:** Always verify `for` and `id` attributes match exactly when implementing floating labels to ensure full a11y compliance.
