@@ -1,0 +1,3 @@
+## 2024-05-24 - N+1 Query Anti-Pattern
+**Learning:** The codebase frequently relies on a codebase-specific anti-pattern of using nested database queries (N+1 query problem) inside while loops to join relational data (e.g., fetching `company` details for each `job_post`).
+**Action:** Replace nested queries with a single `INNER JOIN`, but ensure explicit column selection is used (e.g., `company.logo`) instead of wildcards to avoid data collisions via `fetch_assoc()`. Always map the joined columns back to the expected array structures (like `$row1`) to prevent breaking the existing HTML rendering blocks.
