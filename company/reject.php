@@ -13,7 +13,11 @@ if(empty($_SESSION['id_company'])) {
 //Including Database Connection From db.php file to avoid rewriting in all files  
 require_once("../db.php");
 
-$sql = "SELECT * FROM apply_job_post WHERE id_company='$_SESSION[id_company]' AND id_user='$_GET[id]' AND id_jobpost='$_GET[id_jobpost]'";
+$company_id = (int) $_SESSION['id_company'];
+$user_id = (int) $_GET['id'];
+$jobpost_id = (int) $_GET['id_jobpost'];
+
+$sql = "SELECT * FROM apply_job_post WHERE id_company='$company_id' AND id_user='$user_id' AND id_jobpost='$jobpost_id'";
 $result = $conn->query($sql);
 if($result->num_rows == 0) 
 {
@@ -22,7 +26,7 @@ if($result->num_rows == 0)
 }
 
 
-$sql = "UPDATE apply_job_post SET status='1' WHERE id_company='$_SESSION[id_company]' AND id_user='$_GET[id]' AND id_jobpost='$_GET[id_jobpost]'";
+$sql = "UPDATE apply_job_post SET status='1' WHERE id_company='$company_id' AND id_user='$user_id' AND id_jobpost='$jobpost_id'";
 if($conn->query($sql) === TRUE) {
 	header("Location: job-applications.php");
 	exit();
