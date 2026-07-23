@@ -1,0 +1,3 @@
+## 2024-07-23 - Floating Labels Detached from Inputs
+**Learning:** The repository uses Tailwind CSS floating labels (`peer` and `peer-focus` classes) for form inputs. When these labels have mismatched attributes (`<label for="floating_email">` and `<input id="email">`), they visually appear correct due to CSS but programmatically detach the label. This breaks accessibility and screen reader support, and prevents users from focusing the input by clicking the label.
+**Action:** Always ensure the `<label for="...">` attribute exactly matches the `<input id="...">` attribute when fixing or modifying forms with Tailwind floating labels.
