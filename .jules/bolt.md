@@ -1,0 +1,4 @@
+
+## 2024-05-30 - Refactoring N+1 Nested Queries
+**Learning:** In legacy codebases, it is common to find secondary lookup queries executed within `while($row = $result->fetch_assoc())` loops, resulting in an O(n) N+1 query problem. In this codebase, tables like `job_post` and `company` share column names (e.g., `id_company`), so joining them directly via `SELECT *` leads to namespace collisions in the associative array fetched by PHP.
+**Action:** When converting nested loops into single `INNER JOIN` queries, always explicitly specify the required columns from the joined table (e.g., `company.companyname`, `company.logo`) rather than using a wildcard (`*`). Additionally, always verify and update all HTML output variables that previously relied on the secondary query result variable (e.g., changing `$row1['companyname']` to `$row['companyname']`).
