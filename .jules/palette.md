@@ -1,0 +1,3 @@
+## 2024-07-24 - Floating Label Accessibility Mismatch
+**Learning:** The repository uses Tailwind CSS floating labels (`peer` and `peer-focus` classes) for form inputs. When fixing or modifying these forms, ensure the `<label for="...">` attribute exactly matches the `<input id="...">` attribute. Mismatched attributes visually appear correct due to CSS but programmatically detach the label, breaking accessibility and screen reader support.
+**Action:** Always verify that `<label for="[id]">` matches the `<input id="[id]">` to ensure keyboard and screen reader accessibility when building forms with floating labels.
