@@ -1,0 +1,3 @@
+## 2024-07-25 - Fix mismatched floating labels in Tailwind CSS
+**Learning:** Tailwind CSS `peer` and `peer-focus` classes allow styling elements based on the state of a sibling element (like an input). In this app, `<label>` elements were visually reacting to `<input>` focus correctly because of these classes, even though the `for` attribute did not match the `id` of the input (e.g., `for="floating_email"` vs `id="email"`). This visual accuracy hid the fact that the elements were programmatically detached, breaking screen reader association and clicking the label to focus the input.
+**Action:** Always verify that `<label for="...">` exactly matches `<input id="...">` when using Tailwind CSS floating label patterns, regardless of how it visually appears.
