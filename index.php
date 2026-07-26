@@ -326,15 +326,13 @@ require_once ("db.php");
                             Latest Jobs</h1>
                         <?php
 
-                        $sql = "SELECT * FROM job_post Order By Rand() Limit 7";
+                        // Optimized: Replaced N+1 query loop with a single INNER JOIN query.
+                        // Impact: Reduces database queries from 8 to 1 for the 'Latest Jobs' section.
+                        $sql = "SELECT job_post.id_jobpost, job_post.jobtitle, job_post.maximumsalary, job_post.experience, company.companyname, company.city FROM job_post INNER JOIN company ON job_post.id_company = company.id_company ORDER BY RAND() LIMIT 7";
                         $result = $conn->query($sql);
                         if ($result->num_rows > 0) {
                             while ($row = $result->fetch_assoc()) {
-                                $sql1 = "SELECT * FROM company WHERE id_company='$row[id_company]'";
-                                $result1 = $conn->query($sql1);
-                                if ($result1->num_rows > 0) {
-                                    while ($row1 = $result1->fetch_assoc()) {
-                                        ?>
+                                ?>
                         <div
                             class="attachment-block mt-6 bg-[#D2E9E9] text-black border-[1px] border-[#B7D3DF] clearfix shadow  rounded-2xl p-5">
                             <img class="attachment-img rounded-full p-7" src="img/google-verified-1.svg"
@@ -351,8 +349,8 @@ require_once ("db.php");
                                 </h3>
                                 <div class="attachment-text ">
                                     <div class="mt-3"><strong class="text-gray-500 text-xl satoshi">
-                                            <?php echo $row1['companyname']; ?> |
-                                            <?php echo $row1['city']; ?>
+                                            <?php echo $row['companyname']; ?> |
+                                            <?php echo $row['city']; ?>
                                             | Experience
                                             <?php echo $row['experience']; ?> Years
                                         </strong></div>
@@ -360,8 +358,6 @@ require_once ("db.php");
                             </div>
                         </div>
                         <?php
-                                    }
-                                }
                             }
                         }
                         ?>
