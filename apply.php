@@ -13,8 +13,9 @@ require_once("db.php");
 
 //If user Actually clicked apply button
 if(isset($_GET)) {
+	$job_id = (int) $_GET['id'];
 
-	$sql = "SELECT * FROM job_post WHERE id_jobpost='$_GET[id]'";
+	$sql = "SELECT * FROM job_post WHERE id_jobpost='$job_id'";
 	  $result = $conn->query($sql);
 	  if($result->num_rows > 0) 
 	  {
@@ -27,7 +28,7 @@ if(isset($_GET)) {
     $result1 = $conn->query($sql1);
     if($result1->num_rows == 0) {  
     	
-    	$sql = "INSERT INTO apply_job_post(id_jobpost, id_company, id_user) VALUES ('$_GET[id]', '$id_company', '$_SESSION[id_user]')";
+	$sql = "INSERT INTO apply_job_post(id_jobpost, id_company, id_user) VALUES ('$job_id', '$id_company', '$_SESSION[id_user]')";
 
 		if($conn->query($sql)===TRUE) {
 			$_SESSION['jobApplySuccess'] = true;
