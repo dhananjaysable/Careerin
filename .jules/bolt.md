@@ -1,0 +1,3 @@
+## 2024-07-28 - Optimize stats block on homepage
+**Learning:** The dashboard and index page were using `SELECT * FROM [table]` just to count the number of rows via `$result->num_rows`. This fetches the entire table into memory and sends it over the network, which causes severe memory exhaustion and network overhead for large tables (like a growing list of jobs, users, and applications).
+**Action:** Always replace `SELECT * FROM [table]` with `SELECT COUNT(id_column) as total FROM [table]` when the only intention is to display the total count, ensuring minimal memory footprint and faster query times.
